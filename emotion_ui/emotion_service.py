@@ -108,6 +108,11 @@ class EmotionService:
         self.temperature = float(self.card.get("temperature", 1.0))
         self.threshold = float(self.card.get("not_sure_threshold", 0.55))
         self.size = tuple(self.card["input"]["size"])
+        # "INTER_LINEAR": resize the face crop straight to 224 (original Phase 4 behaviour).
+        # "match_training": shrink to 48x48 first, then upscale with nearest-neighbour, which is
+        # what Keras load_img did to the 48x48 FER images during training (AC1).
+        self.resize_mode = self.card["input"].get("resize", "INTER_LINEAR")
+        self.source_size = tuple(self.card["input"].get("source_size", [48, 48]))
         self.model = _load_keras_model(os.path.join(ROOT, self.card["model_file"]))
         # AC2: the label map must travel with the model and match its output.
         n_out = int(self.model.output_shape[-1])
@@ -126,19 +131,54 @@ class EmotionService:
             raise ValueError("Could not read the image.")
         return img  # stays in memory; never written to disk
 
-    def preprocess(self, face_grey):
+    def preprocess(self, face_grey, mode=None):
         """Training saw 48x48 grey faces enlarged to 224x224 RGB, so grey is copied to 3 channels."""
-        face = cv2.resize(face_grey, self.size, interpolation=cv2.INTER_LINEAR)
+        mode = mode or self.resize_mode
+        if mode == "match_training":
+            # Keras load_img(target_size=...) defaults to PIL NEAREST; cv2 INTER_NEAREST_EXACT
+            # samples the same pixels (cv2 INTER_NEAREST is offset by half a pixel).
+            small = cv2.resize(face_grey, self.source_size, interpolation=cv2.INTER_AREA)
+            face = cv2.resize(small, self.size, interpolation=cv2.INTER_NEAREST_EXACT)
+        elif mode == "INTER_LINEAR":
+            face = cv2.resize(face_grey, self.size, interpolation=cv2.INTER_LINEAR)
+        else:
+            raise ValueError("Unknown resize mode %r" % mode)
         return np.repeat(face[:, :, None], 3, axis=2).astype("float32") / 255.0
 
     def classify(self, batch):
         """One forward pass for all frames of a scan (much faster than one call per frame)."""
         return np.asarray(self.model.predict(batch, verbose=0), dtype="float64")
 
-    def calibrate(self, probs):
-        logits = np.log(np.clip(probs, 1e-9, 1.0)) / self.temperature
+    def calibrate(self, probs, temperature=None):
+        t = self.temperature if temperature is None else float(temperature)
+        logits = np.log(np.clip(probs, 1e-9, 1.0)) / t
         e = np.exp(logits - logits.max(axis=-1, keepdims=True))
         return e / e.sum(axis=-1, keepdims=True)
+
+    # ---- offline use (evaluation and robustness tests) ------------------
+    def predict_crops(self, crops, mode=None, batch_size=64):
+        """Raw (uncalibrated) probabilities for grey face crops that need no detection."""
+        out = []
+        for i in range(0, len(crops), batch_size):
+            batch = np.stack([self.preprocess(c, mode) for c in crops[i:i + batch_size]])
+            out.append(self.classify(batch))
+        return np.concatenate(out) if out else np.zeros((0, len(self.labels)))
+
+    def predict_images(self, images, mode=None, batch_size=64):
+        """Runs detection on BGR images, then classifies the faces it finds.
+
+        Returns (raw probabilities for the images with a face, boolean mask of which images had one).
+        """
+        crops, found = [], []
+        for img in images:
+            try:
+                crop, _ = self.detector.detect(img)
+            except NoFaceError:
+                found.append(False)
+                continue
+            crops.append(crop)
+            found.append(True)
+        return self.predict_crops(crops, mode, batch_size), np.array(found, dtype=bool)
 
     # ---- whole pipeline ------------------------------------------------
     def analyse(self, frames):

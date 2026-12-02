@@ -1,0 +1,3 @@
+# Extra packages for evaluation and tests (on top of requirements-ui.txt)
+matplotlib
+pytest
