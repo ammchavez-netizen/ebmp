@@ -1,0 +1,275 @@
+{
+ "settings": {
+  "detector": "yunet",
+  "resize": "match_training",
+  "temperature": 9.7335,
+  "not_sure_threshold": 0.579
+ },
+ "conditions": [
+  {
+   "n": 213,
+   "faces": 213,
+   "face_found": 1.0,
+   "accuracy": 0.352112676056338,
+   "macro_f1": 0.2864069264069264,
+   "ece": 0.19454107633300632,
+   "mean_confidence": 0.514881503976293,
+   "not_sure_rate": 0.6807511737089202,
+   "accuracy_when_sure": 0.6470588235294118,
+   "recall": {
+    "angry": 0.0,
+    "disgust": 0.0,
+    "fear": 0.0,
+    "happy": 0.871,
+    "neutral": 0.8,
+    "sad": 0.2258,
+    "surprise": 0.5667
+   },
+   "group": "JAFFE",
+   "condition": "frontal"
+  },
+  {
+   "n": 980,
+   "faces": 976,
+   "face_found": 0.9959183673469387,
+   "accuracy": 0.16905737704918034,
+   "macro_f1": 0.12638206364181004,
+   "ece": 0.25110203052492364,
+   "mean_confidence": 0.4196270254594116,
+   "not_sure_rate": 0.9211065573770492,
+   "accuracy_when_sure": 0.15584415584415584,
+   "recall": {
+    "angry": 0.1357,
+    "disgust": 0.0,
+    "fear": 0.2286,
+    "happy": 0.0357,
+    "neutral": 0.3214,
+    "sad": 0.45,
+    "surprise": 0.0072
+   },
+   "group": "KDEF",
+   "condition": "full left"
+  },
+  {
+   "n": 979,
+   "faces": 976,
+   "face_found": 0.9969356486210419,
+   "accuracy": 0.28790983606557374,
+   "macro_f1": 0.2417658626296113,
+   "ece": 0.14689041573962214,
+   "mean_confidence": 0.4348002518051959,
+   "not_sure_rate": 0.9057377049180328,
+   "accuracy_when_sure": 0.44565217391304346,
+   "recall": {
+    "angry": 0.15,
+    "disgust": 0.0,
+    "fear": 0.0929,
+    "happy": 0.4929,
+    "neutral": 0.6115,
+    "sad": 0.6403,
+    "surprise": 0.0286
+   },
+   "group": "KDEF",
+   "condition": "half left"
+  },
+  {
+   "n": 980,
+   "faces": 980,
+   "face_found": 1.0,
+   "accuracy": 0.42142857142857143,
+   "macro_f1": 0.3796675239707276,
+   "ece": 0.125640380869298,
+   "mean_confidence": 0.4852969012791352,
+   "not_sure_rate": 0.7295918367346939,
+   "accuracy_when_sure": 0.7584905660377359,
+   "recall": {
+    "angry": 0.2143,
+    "disgust": 0.0071,
+    "fear": 0.1786,
+    "happy": 0.9643,
+    "neutral": 0.8429,
+    "sad": 0.3571,
+    "surprise": 0.3857
+   },
+   "group": "KDEF",
+   "condition": "straight"
+  },
+  {
+   "n": 979,
+   "faces": 978,
+   "face_found": 0.9989785495403473,
+   "accuracy": 0.26278118609406953,
+   "macro_f1": 0.2254866790943471,
+   "ece": 0.21106495237282427,
+   "mean_confidence": 0.46923414106744676,
+   "not_sure_rate": 0.7995910020449898,
+   "accuracy_when_sure": 0.336734693877551,
+   "recall": {
+    "angry": 0.0429,
+    "disgust": 0.0,
+    "fear": 0.2143,
+    "happy": 0.5786,
+    "neutral": 0.8129,
+    "sad": 0.1643,
+    "surprise": 0.0288
+   },
+   "group": "KDEF",
+   "condition": "half right"
+  },
+  {
+   "n": 980,
+   "faces": 976,
+   "face_found": 0.9959183673469387,
+   "accuracy": 0.16290983606557377,
+   "macro_f1": 0.08859824604815125,
+   "ece": 0.33683745453819747,
+   "mean_confidence": 0.49974729060377127,
+   "not_sure_rate": 0.6997950819672132,
+   "accuracy_when_sure": 0.1945392491467577,
+   "recall": {
+    "angry": 0.0357,
+    "disgust": 0.0,
+    "fear": 0.0144,
+    "happy": 0.1143,
+    "neutral": 0.8929,
+    "sad": 0.0714,
+    "surprise": 0.0072
+   },
+   "group": "KDEF",
+   "condition": "full right"
+  },
+  {
+   "n": 1193,
+   "faces": 1193,
+   "face_found": 1.0,
+   "accuracy": 0.4115674769488684,
+   "macro_f1": 0.36627510809550134,
+   "ece": 0.1366625100115363,
+   "mean_confidence": 0.4916992260695783,
+   "not_sure_rate": 0.7066219614417435,
+   "accuracy_when_sure": 0.7285714285714285,
+   "recall": {
+    "angry": 0.1765,
+    "disgust": 0.0059,
+    "fear": 0.157,
+    "happy": 0.9474,
+    "neutral": 0.8647,
+    "sad": 0.2632,
+    "surprise": 0.4647
+   },
+   "group": "Lighting",
+   "condition": "gamma 0.5"
+  },
+  {
+   "n": 1193,
+   "faces": 1193,
+   "face_found": 1.0,
+   "accuracy": 0.4090528080469405,
+   "macro_f1": 0.3661736746592877,
+   "ece": 0.13470837476064473,
+   "mean_confidence": 0.49057898038600406,
+   "not_sure_rate": 0.7208717518860017,
+   "accuracy_when_sure": 0.7357357357357357,
+   "recall": {
+    "angry": 0.1765,
+    "disgust": 0.0059,
+    "fear": 0.1453,
+    "happy": 0.9474,
+    "neutral": 0.8353,
+    "sad": 0.3333,
+    "surprise": 0.4176
+   },
+   "group": "Lighting",
+   "condition": "gamma 1.0"
+  },
+  {
+   "n": 1193,
+   "faces": 1193,
+   "face_found": 1.0,
+   "accuracy": 0.36797988264878456,
+   "macro_f1": 0.3042523504552226,
+   "ece": 0.14577484184895143,
+   "mean_confidence": 0.48688309241000455,
+   "not_sure_rate": 0.7376362112321877,
+   "accuracy_when_sure": 0.6741214057507987,
+   "recall": {
+    "angry": 0.0882,
+    "disgust": 0.0,
+    "fear": 0.064,
+    "happy": 0.9064,
+    "neutral": 0.8882,
+    "sad": 0.4327,
+    "surprise": 0.1941
+   },
+   "group": "Lighting",
+   "condition": "gamma 2.0"
+  },
+  {
+   "n": 1193,
+   "faces": 1193,
+   "face_found": 1.0,
+   "accuracy": 0.3294216261525566,
+   "macro_f1": 0.2591949140217239,
+   "ece": 0.16264445072761907,
+   "mean_confidence": 0.4831919726402474,
+   "not_sure_rate": 0.7669740150880134,
+   "accuracy_when_sure": 0.5431654676258992,
+   "recall": {
+    "angry": 0.0765,
+    "disgust": 0.0,
+    "fear": 0.0291,
+    "happy": 0.8655,
+    "neutral": 0.7235,
+    "sad": 0.5322,
+    "surprise": 0.0765
+   },
+   "group": "Lighting",
+   "condition": "gamma 3.0"
+  },
+  {
+   "n": 1193,
+   "faces": 1193,
+   "face_found": 1.0,
+   "accuracy": 0.355406538139145,
+   "macro_f1": 0.290348333549788,
+   "ece": 0.1349888919756127,
+   "mean_confidence": 0.48297516877080554,
+   "not_sure_rate": 0.7711651299245599,
+   "accuracy_when_sure": 0.63003663003663,
+   "recall": {
+    "angry": 0.0471,
+    "disgust": 0.0,
+    "fear": 0.0174,
+    "happy": 0.8363,
+    "neutral": 0.8647,
+    "sad": 0.4386,
+    "surprise": 0.2824
+   },
+   "group": "Resize",
+   "condition": "INTER_LINEAR"
+  },
+  {
+   "n": 1193,
+   "faces": 1193,
+   "face_found": 1.0,
+   "accuracy": 0.4090528080469405,
+   "macro_f1": 0.3661736746592877,
+   "ece": 0.13470837476064473,
+   "mean_confidence": 0.49057898038600406,
+   "not_sure_rate": 0.7208717518860017,
+   "accuracy_when_sure": 0.7357357357357357,
+   "recall": {
+    "angry": 0.1765,
+    "disgust": 0.0059,
+    "fear": 0.1453,
+    "happy": 0.9474,
+    "neutral": 0.8353,
+    "sad": 0.3333,
+    "surprise": 0.4176
+   },
+   "group": "Resize",
+   "condition": "match_training"
+  }
+ ],
+ "seconds": 156.3
+}
