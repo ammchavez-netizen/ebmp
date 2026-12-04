@@ -11,6 +11,10 @@ var path=["songs\\ban ja rani.mp3"
 ,"songs\\mercy.mp3"
 ,"songs\\musafir.mp3"
 ,"songs\\o sathi.mp3"
+,"songs\\Stephane_Grappelli__St._Louis_Blues.mp3"
+,"songs\\Beethoven_-_Moonlight_Sonata_FULL.mp3"
+,"songs\\George_Baker_Selection_Paloma_Blanca_1975_-_Love_Me_Like_I_Love_You.mp3"
+,"songs\\George_Baker_Selection_Paloma_Blanca_1975_-_Some_Words.mp3"
 ,"songs\\phir bhi.mp3"];
 
 var sname=["Ban Ja tu meri Rani",
