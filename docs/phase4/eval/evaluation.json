@@ -1,0 +1,183 @@
+{
+ "date": "2026-12-02",
+ "model_file": "final_model.h5",
+ "data": {
+  "source": "Kaggle jonathanoheix/face-expression-recognition-dataset, validation folder",
+  "folder": "data/fer/images/validation",
+  "n_images": 7066,
+  "split": "stratified 50/50, seed 42",
+  "n_calibration": 3533,
+  "n_test": 3533
+ },
+ "resize": {
+  "chosen": "match_training",
+  "macro_f1_on_calibration_half": {
+   "INTER_LINEAR": 0.4218,
+   "match_training": 0.4563
+  },
+  "test_half": {
+   "INTER_LINEAR": 0.5027,
+   "match_training": 0.5163
+  }
+ },
+ "temperature": 9.7335,
+ "test": {
+  "accuracy": 0.5163,
+  "macro_f1": 0.4684,
+  "per_class": {
+   "angry": {
+    "precision": 0.4923,
+    "recall": 0.4,
+    "f1": 0.4414,
+    "support": 480
+   },
+   "disgust": {
+    "precision": 0.8571,
+    "recall": 0.2182,
+    "f1": 0.3478,
+    "support": 55
+   },
+   "fear": {
+    "precision": 0.3803,
+    "recall": 0.2652,
+    "f1": 0.3125,
+    "support": 509
+   },
+   "happy": {
+    "precision": 0.7689,
+    "recall": 0.6922,
+    "f1": 0.7285,
+    "support": 913
+   },
+   "neutral": {
+    "precision": 0.3687,
+    "recall": 0.7434,
+    "f1": 0.4929,
+    "support": 608
+   },
+   "sad": {
+    "precision": 0.4448,
+    "recall": 0.2337,
+    "f1": 0.3065,
+    "support": 569
+   },
+   "surprise": {
+    "precision": 0.6276,
+    "recall": 0.6717,
+    "f1": 0.6489,
+    "support": 399
+   }
+  },
+  "confusion_matrix": [
+   [
+    192,
+    0,
+    58,
+    35,
+    150,
+    29,
+    16
+   ],
+   [
+    12,
+    12,
+    6,
+    5,
+    15,
+    2,
+    3
+   ],
+   [
+    57,
+    0,
+    135,
+    27,
+    149,
+    70,
+    71
+   ],
+   [
+    47,
+    0,
+    32,
+    632,
+    149,
+    25,
+    28
+   ],
+   [
+    25,
+    0,
+    30,
+    49,
+    452,
+    30,
+    22
+   ],
+   [
+    43,
+    2,
+    62,
+    44,
+    266,
+    133,
+    19
+   ],
+   [
+    14,
+    0,
+    32,
+    30,
+    45,
+    10,
+    268
+   ]
+  ],
+  "before_calibration": {
+   "nll": 6.7033,
+   "ece": 0.4341,
+   "brier": 0.8987,
+   "mean_confidence": 0.9504
+  },
+  "after_calibration": {
+   "nll": 1.3674,
+   "ece": 0.0344,
+   "brier": 0.6369,
+   "mean_confidence": 0.5255
+  },
+  "not_sure_old": {
+   "threshold": 0.55,
+   "coverage": 0.981,
+   "accuracy_when_sure": 0.5216,
+   "not_sure_rate": 0.019
+  },
+  "not_sure_new": {
+   "threshold": 0.579,
+   "coverage": 0.39,
+   "accuracy_when_sure": 0.693,
+   "not_sure_rate": 0.61
+  }
+ },
+ "threshold_choice": {
+  "threshold": 0.579,
+  "target_accuracy": 0.7,
+  "min_coverage": 0.25,
+  "target_met": true
+ },
+ "seconds": 90.9,
+ "release_gate": {
+  "release": true,
+  "checks": [
+   {
+    "check": "macro-F1 not worse than current model",
+    "result": "BASELINE",
+    "detail": "no stored evaluation; this run becomes the baseline"
+   },
+   {
+    "check": "calibration error <= 0.05 (QA4 target)",
+    "result": "PASS",
+    "detail": "0.0344"
+   }
+  ]
+ }
+}

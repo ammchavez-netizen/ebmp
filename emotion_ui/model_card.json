@@ -1,15 +1,78 @@
 {
   "model_file": "final_model.h5",
   "architecture": "MobileNet v1 (ImageNet weights, frozen) + dense head, 7-way softmax",
-  "input": {"size": [224, 224], "channels": "grey replicated to 3 channels", "scale": "1/255", "resize": "INTER_LINEAR"},
-  "labels": ["angry", "disgust", "fear", "happy", "neutral", "sad", "surprise"],
+  "input": {
+    "size": [
+      224,
+      224
+    ],
+    "channels": "grey replicated to 3 channels",
+    "scale": "1/255",
+    "resize": "match_training",
+    "source_size": [
+      48,
+      48
+    ]
+  },
+  "labels": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
   "labels_note": "Alphabetical order used by flow_from_directory in Emotion_Detection.ipynb. app.py swapped sad and neutral. The service refuses a model whose output size does not match this list.",
-  "temperature": 1.0,
-  "temperature_note": "1.0 = uncalibrated. Fit T on a held-out validation set (temperature scaling) and store it here.",
-  "not_sure_threshold": 0.55,
-  "face_detector": {"type": "yunet", "model": "emotion_ui/models/face_detection_yunet_2023mar.onnx", "score_threshold": 0.7, "fallback": "haar"},
-  "scan": {"max_frames": 10, "timeout_s": 2.0},
-  "monitoring": {"drift_min_readings": 10, "drift_correction_rate": 0.4, "latency_window": 50},
+  "temperature": 9.7335,
+  "temperature_note": "Fitted by python -m emotion_ui.evaluate on the calibration half (see evaluation below).",
+  "not_sure_threshold": 0.579,
+  "face_detector": {
+    "type": "yunet",
+    "model": "emotion_ui/models/face_detection_yunet_2023mar.onnx",
+    "score_threshold": 0.7,
+    "fallback": "haar"
+  },
+  "scan": {
+    "max_frames": 10,
+    "timeout_s": 2.0
+  },
+  "monitoring": {
+    "drift_min_readings": 10,
+    "drift_correction_rate": 0.4,
+    "latency_window": 50
+  },
   "validation_accuracy": 0.515,
-  "training_data": "Kaggle FER-2013 style 48x48 grey faces (research/education use only)"
+  "training_data": "Kaggle FER-2013 style 48x48 grey faces (research/education use only)",
+  "evaluation": {
+    "date": "2026-12-02",
+    "data": {
+      "source": "Kaggle jonathanoheix/face-expression-recognition-dataset, validation folder",
+      "folder": "data/fer/images/validation",
+      "n_images": 7066,
+      "split": "stratified 50/50, seed 42",
+      "n_calibration": 3533,
+      "n_test": 3533
+    },
+    "resize": "match_training",
+    "test": {
+      "accuracy": 0.5163,
+      "macro_f1": 0.4684,
+      "ece_before": 0.4341,
+      "ece_after": 0.0344,
+      "nll_before": 6.7033,
+      "nll_after": 1.3674,
+      "per_class_recall": {
+        "angry": 0.4,
+        "disgust": 0.2182,
+        "fear": 0.2652,
+        "happy": 0.6922,
+        "neutral": 0.7434,
+        "sad": 0.2337,
+        "surprise": 0.6717
+      },
+      "coverage_at_threshold": 0.39,
+      "accuracy_when_sure": 0.693
+    }
+  }
 }

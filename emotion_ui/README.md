@@ -42,7 +42,38 @@ One scan runs at a time: a second request gets `429 busy` at once, and a scan ov
 - `health.py` – Health Monitor and the image-free event log `logs/events.jsonl`.
 - `models/face_detection_yunet_2023mar.onnx` – YuNet face detector (MIT licence, OpenCV Zoo).
 - `templates/analyze.html`, `static/analyze.css`, `static/analyze.js` – the page.
+- `evaluation.py` – metrics (accuracy, macro-F1, calibration error, NLL, Brier), temperature fitting, "Not sure" threshold choice, release gate.
+- `evaluate.py` – calibrates and evaluates the model on the FER validation folder (UC-N14); `--write` updates `model_card.json`.
+- `robustness.py` + `datasets.py` – new-face tests through the full pipeline: JAFFE, KDEF by camera angle, simulated lighting, your own photos.
+- `plots.py` – the report figures.
 
 Frames stay in memory and are never written to disk. Corrections go to `emotion_ui/feedback/corrections.jsonl` (label and scores only) when the listener opts in.
 
-Known limits: the temperature is 1.0 until it is fitted on a validation set; the model is overconfident (a mirrored photo flips "sad" to "neutral", both above 99%); the 13-song library is mostly upbeat pop, so mood matching is coarse; retraining (N12/N14) is not built.
+Known limits: the temperature is 1.0 until `python -m emotion_ui.evaluate --write` fits it (see below); the model is overconfident (a mirrored photo flips "sad" to "neutral", both above 99%); the 13-song library is mostly upbeat pop, so mood matching is coarse; retraining (N12/N14) is not built.
+
+## Evaluating and calibrating the model (UC-N14)
+
+Needs `pip install -r requirements-eval.txt` (matplotlib, pytest). Datasets go under `data/`, which git
+ignores: they are licensed for non-commercial research only, and JAFFE forbids redistribution, so never
+commit them or post their images.
+
+1. **Calibration and release check.** Download the Kaggle dataset `jonathanoheix/face-expression-recognition-dataset`
+   and point the script at its `validation` folder (the training notebook only used it to watch training):
+
+       python -m emotion_ui.evaluate --data data/fer/images/validation           # report only
+       python -m emotion_ui.evaluate --data data/fer/images/validation --write   # also update model_card.json
+
+   The folder is split 50/50 by class with seed 42. The first half chooses the resize mode, fits the
+   temperature (lowest negative log-likelihood) and picks the "Not sure" threshold (lowest threshold whose
+   answered scans reach 70% accuracy, `--target-accuracy`); the second half is only used for the report.
+   `--write` changes the card only if the release gate passes (macro-F1 not worse than the stored evaluation).
+
+2. **New faces.** JAFFE (Zenodo, 213 images) and KDEF (4,900 images, five camera angles) go through face
+   detection like webcam frames do. Lighting is simulated with gamma changes on the frontal images.
+   Your own photos go in `data/photos/<condition>/<label>/`, e.g. `data/photos/glasses/happy/1.jpg`.
+
+       python -m emotion_ui.robustness --jaffe data/jaffe --kdef data/KDEF --photos data/photos
+
+Results (`evaluation.md`, `robustness.md`, JSON and figures) are written to `docs/phase4/eval/`.
+
+3. **Tests:** `python -m pytest tests`
