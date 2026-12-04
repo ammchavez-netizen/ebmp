@@ -37,6 +37,18 @@ META = {
     "rabta.mp3": ("Raabta", "", "", None, None),
     "soja jara.mp3": ("Soja Zara", "", "", None, None),
     "suit suit.mp3": ("Suit Suit", "", "", None, None),
+    # Added by the team in December 2026 (moods are our first guess; change them if you disagree).
+    "Stephane_Grappelli__St._Louis_Blues.mp3": ("St. Louis Blues", "St\u00e9phane Grappelli", "", "neutral", 11),
+    "Beethoven_-_Moonlight_Sonata_FULL.mp3": ("Moonlight Sonata", "Ludwig van Beethoven", "Piano Sonata No. 14 (1801)", "sad", 12),
+    "George_Baker_Selection_Paloma_Blanca_1975_-_Love_Me_Like_I_Love_You.mp3": ("Love Me Like I Love You", "George Baker Selection", "Paloma Blanca (1975)", "happy", 13),
+    "George_Baker_Selection_Paloma_Blanca_1975_-_Some_Words.mp3": ("Some Words", "George Baker Selection", "Paloma Blanca (1975)", "happy", 14),
+}
+
+
+# Corrections where the automatic analysis is known to be wrong (half/double tempo, wrong key).
+OVERRIDES = {
+    # Adagio sostenuto in C# minor; beat tracking doubles the tempo of the slow triplets.
+    "Beethoven_-_Moonlight_Sonata_FULL.mp3": {"key": "C#", "mode": "minor", "tempo": 54},
 }
 
 
@@ -69,6 +81,7 @@ def main():
             continue
         title, artist, album, mood, art = META.get(fname, (os.path.splitext(fname)[0].title(), "", "", None, None))
         feats = analyse(os.path.join(SONG_DIR, fname))
+        feats.update(OVERRIDES.get(fname, {}))
         songs.append(dict(id=i, file=fname, title=title, artist=artist, album=album,
                           original_mood=mood, art=art, **feats))
         print(fname, feats)

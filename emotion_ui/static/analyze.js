@@ -95,7 +95,8 @@
     $("pred").textContent = cap(r.category); $("pred").style.color = "var(--" + r.category + ")";
     $("pred-raw").textContent = "model label: " + r.top;
     $("conf").textContent = Math.round(r.confidence * 100) + "%";
-    $("conf-note").textContent = r.not_sure ? "below the 55% threshold" : "above the 55% threshold";
+    var thr = r.threshold != null ? Math.round(r.threshold * 100) + "%" : "the";
+    $("conf-note").textContent = (r.not_sure ? "below " : "above ") + thr + " threshold";
     $("conf").parentNode.classList.toggle("low", r.not_sure);
     renderBars(r.probabilities, r.top);
     $("meta").textContent = "Faces found in " + r.frames_used + " of " + r.frames_sent + " frame(s) · " + r.latency_ms + " ms · " + r.detector + " face detector";

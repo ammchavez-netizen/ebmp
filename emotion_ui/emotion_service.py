@@ -205,6 +205,7 @@ class EmotionService:
             "confidence": round(conf, 4),
             "runner_up": self.labels[order[1]],
             "not_sure": conf < self.threshold,
+            "threshold": self.threshold,
             "face_box": box, "image_size": size,
             "frames_used": len(faces), "frames_sent": len(frames),
             "detector": self.detector.name,

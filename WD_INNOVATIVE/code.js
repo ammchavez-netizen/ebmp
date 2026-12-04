@@ -11,11 +11,11 @@ var path=["songs\\ban ja rani.mp3"
 ,"songs\\mercy.mp3"
 ,"songs\\musafir.mp3"
 ,"songs\\o sathi.mp3"
+,"songs\\phir bhi.mp3"
 ,"songs\\Stephane_Grappelli__St._Louis_Blues.mp3"
 ,"songs\\Beethoven_-_Moonlight_Sonata_FULL.mp3"
 ,"songs\\George_Baker_Selection_Paloma_Blanca_1975_-_Love_Me_Like_I_Love_You.mp3"
-,"songs\\George_Baker_Selection_Paloma_Blanca_1975_-_Some_Words.mp3"
-,"songs\\phir bhi.mp3"];
+,"songs\\George_Baker_Selection_Paloma_Blanca_1975_-_Some_Words.mp3"];
 
 var sname=["Ban Ja tu meri Rani",
 "Banduk Meri Laila",
@@ -26,7 +26,11 @@ var sname=["Ban Ja tu meri Rani",
 "mercy",
 "musafir",
 "o sathi",
-"Phir Bhi"
+"Phir Bhi",
+"St. Louis Blues",
+"Moonlight Sonata",
+"Love Me Like I Love You",
+"Some Words"
 ];
 
 var sd=["Artist: Guru Randhawa<br>Movie: Tumhari Sulu<br>Released: 2017",
@@ -38,7 +42,11 @@ var sd=["Artist: Guru Randhawa<br>Movie: Tumhari Sulu<br>Released: 2017",
 ,"Artist: Badshah<br>Released: 2017<br>Nominations: Mirchi Music Awards for Best Song Engineer - Recording and Mixing"
 ,"Artist: KK<br>Movie: Shab<br>Released: 2017"
 ,"Artist: Arijit Singh<br>Movie: Shab<br>Released: 2017"
-,"Artists: Arijit Singh, Shashaa Tirupati<br>Movie: Half Girlfriend<br>Released: 2017<br>Written: 2001 (lyrics)<br>Lyricist(s): Manoj Muntashir<br>Composer(s): Mithoon"];
+,"Artists: Arijit Singh, Shashaa Tirupati<br>Movie: Half Girlfriend<br>Released: 2017<br>Written: 2001 (lyrics)<br>Lyricist(s): Manoj Muntashir<br>Composer(s): Mithoon"
+,"Artist: St&eacute;phane Grappelli<br>Composer: W. C. Handy<br>Genre: Jazz violin"
+,"Composer: Ludwig van Beethoven<br>Work: Piano Sonata No. 14<br>Written: 1801"
+,"Artist: George Baker Selection<br>Album: Paloma Blanca<br>Released: 1975"
+,"Artist: George Baker Selection<br>Album: Paloma Blanca<br>Released: 1975"];
 
 var bool=[];
 for(var i=0; i<sd.length; i++)
@@ -53,10 +61,15 @@ var icon=["images\\\\1.jpg",
 "images\\\\7.jpg",
 "images\\\\8.jpg",
 "images\\\\9.jpg",
-"images\\\\10.jpg"];
+"images\\\\10.jpg",
+"images\\\\11.jpg",
+"images\\\\12.jpg",
+"images\\\\13.jpg",
+"images\\\\14.jpg"];
 
-var mood=[["1","2","3"],["4","5"],["6","7","8"],["9","10"]];
-var mmm=["1.png","1.png","1.png","2.png","2.png","3.png","3.png","3.png","4.png","4.png"];
+// Mood groups: 0 angry, 1 happy, 2 sad, 3 neutral (1-based song numbers).
+var mood=[["1","2","3"],["4","5","13","14"],["6","7","8","12"],["9","10","11"]];
+var mmm=["1.png","1.png","1.png","2.png","2.png","3.png","3.png","3.png","4.png","4.png","4.png","3.png","2.png","2.png"];
 
 var songs=new Array(icon.length);
 for (var i = 0; i<icon.length; i++) {
@@ -99,7 +112,7 @@ function setmod(elem){
 
 function play(elem){
 	console.log(elem.id);
-	var x=elem.id.charAt(1);
+	var x=parseInt(elem.id.substring(1), 10);
 	var z=songs[x][0];
 	document.getElementById("sname").innerHTML=sname[x];
 	document.getElementById("sel").src= z;
@@ -115,7 +128,7 @@ var sqc=1;
 
 function addq(elem){
 	console.log(elem.id);
-	var x=elem.id.charAt(1);
+	var x=parseInt(elem.id.substring(1), 10);
 	if(!songrun){
 		var z=songs[x][0];
 		document.getElementById("sname").innerHTML=sname[x];
